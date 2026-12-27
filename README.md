@@ -1,4 +1,4 @@
-# CoSearch
+
 
 ## Website Description
 The CoSearch is a global, web-based application platform for university students and researchers from various academic disciplines. It provides a centralized platform where individuals and research teams can store and manage their research methodologies, experiments, datasets, carbon emission records, and research papers. Users can discover research resources, find potential collaborators, and access research and career opportunities. Researchers can work independently or invite others to contribute to shared research projects. The platform aims to promote interdisciplinary collaboration, knowledge sharing, and sustainable research practices worldwide.
@@ -22,14 +22,19 @@ The goal of this project is to develop a centralized, web-based research managem
 
 In this website, all user interfaces, dashboards, research workspaces, navigation layouts, and visual components are designed to provide a modern, organized, and user-friendly experience for students and researchers across different academic disciplines.
 
-- **IDE:** Visual Studio Code
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Python (Django)
+- **Frontend:** React and Javascript
+- **Backend:** Laravel (PHP) REST API
 - **Database:** PostgreSQL
+- **Rendering Method:** Client-Side Rendering (CSR)
+- **Authentication:** JWT
+- **AI:** Google Gemini AI
 - **Database Design:** Draw.io
 - **UI/UX Design:** Figma
 - **Version Control:** Git and GitHub
+- **IDE:** Visual Studio Code
 - **Platform:** Web Application
+
+
 
 ## Functionalities
 
@@ -81,6 +86,88 @@ CoSearch aims to provide essential features that support efficient research mana
 - **Data Security and Privacy:** Protects research information through authentication and access control.
 - **Normalized Database Design:** Ensures data consistency and minimizes redundancy.
 - **Scalable Design:** Supports future expansion of features and functionalities.
+
+## CRUD Operations
+
+| Data | Create | Read | Update | Delete |
+| --- | --- | --- | --- | --- |
+| Profile | Register | View | Edit skills and interests | Remove account |
+| Project, milestone, task | Add | View | Edit, assign, change status | Remove |
+| Paper | Upload | Read, search | Edit details | Withdraw |
+| Job or micro-task | Post | Filter, search | Edit, close | Remove |
+| Application | Apply | View | Accept, reject | Withdraw |
+| Algorithm | Add | Rank, compare | Edit results | Remove |
+
+## API Endpoints
+
+
+
+### Authentication
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/register` | Create an account |
+| `POST` | `/api/login` | Log in |
+| `POST` | `/api/logout` | Log out |
+
+### Profiles
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/users` | List and search users |
+| `GET` | `/api/users/{id}` | View a profile |
+| `PUT` | `/api/profile` | Update your profile |
+
+### Projects and Workspace
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` `POST` | `/api/projects` | List or create projects |
+| `PUT` `DELETE` | `/api/projects/{id}` | Update or delete a project |
+| `GET` `POST` | `/api/projects/{id}/tasks` | List or add tasks |
+| `GET` `POST` | `/api/projects/{id}/milestones` | List or add milestones |
+| `GET` `POST` | `/api/projects/{id}/drafts` | List or upload drafts |
+| `GET` `POST` | `/api/projects/{id}/messages` | Read or send chat messages |
+
+### Papers and Collaboration
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` `POST` | `/api/papers` | List or upload papers |
+| `GET` `PUT` `DELETE` | `/api/papers/{id}` | View, update or withdraw a paper |
+| `POST` | `/api/papers/{id}/apply` | Apply to collaborate |
+| `PUT` | `/api/applications/{id}` | Accept or reject an application |
+
+### Jobs and Micro-tasks
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` `POST` | `/api/jobs` | List or post jobs and tasks |
+| `POST` | `/api/jobs/{id}/apply` | Apply for a job or task |
+
+### Algorithms and Carbon Estimates
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` `POST` | `/api/algorithms` | List or add algorithms |
+| `POST` | `/api/carbon/estimate` | Estimate carbon emissions |
+
+### AI Features
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/papers/{id}/summary` | Summarize a paper |
+| `POST` | `/api/ideas` | Submit a research idea |
+| `GET` | `/api/ideas/{id}/matches` | Find matching collaborators |
+
+## Milestones 
+
+**Milestone 1:** Login, profiles and workspace
+
+**Milestone 2:** Paper uploads, Collaboration, Jobs
+
+**Milestone 3:** Carbon calculator, AI features
+
 
 ## Mock UI Design
 
